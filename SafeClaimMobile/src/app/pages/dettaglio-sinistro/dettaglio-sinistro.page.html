@@ -1,0 +1,142 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="dismiss()">
+        <ion-icon name="close-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Dettaglio Sinistro</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Status + targa -->
+  <ion-card class="info-card">
+    <ion-card-content>
+      <div class="targa-stato-row">
+        <div class="targa-big">
+          <ion-icon name="car-outline" color="primary"></ion-icon>
+          {{ sinistro.targa }}
+        </div>
+        <ion-badge [color]="statoColor(sinistro.stato)">{{ sinistro.stato }}</ion-badge>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Dettagli -->
+  <ion-list lines="full" class="detail-list">
+
+    <ion-item>
+      <ion-icon name="calendar-outline" slot="start" color="primary"></ion-icon>
+      <ion-label>
+        <p>Data Evento</p>
+        <h3>{{ sinistro.data_evento | date:'dd/MM/yyyy' }}</h3>
+      </ion-label>
+    </ion-item>
+
+    @if (sinistro.luogo) {
+      <ion-item>
+        <ion-icon name="location-outline" slot="start" color="primary"></ion-icon>
+        <ion-label>
+          <p>Luogo</p>
+          <h3>{{ sinistro.luogo }}</h3>
+        </ion-label>
+      </ion-item>
+    }
+
+    @if (mapUrl) {
+      <ion-item button (click)="openMap()">
+        <ion-icon name="location-outline" slot="start" color="tertiary"></ion-icon>
+        <ion-label>
+          <p>Posizione GPS</p>
+          <h3 class="map-link">Apri in Google Maps →</h3>
+        </ion-label>
+      </ion-item>
+    }
+
+    <ion-item>
+      <ion-icon name="information-circle-outline" slot="start" color="primary"></ion-icon>
+      <ion-label>
+        <p>Descrizione</p>
+        <h3 class="descrizione-text">{{ sinistro.descrizione }}</h3>
+      </ion-label>
+    </ion-item>
+
+    @if (sinistro.data_creazione) {
+      <ion-item>
+        <ion-icon name="checkmark-circle-outline" slot="start" color="medium"></ion-icon>
+        <ion-label>
+          <p>Aperto il</p>
+          <h3>{{ sinistro.data_creazione | date:'dd/MM/yyyy HH:mm' }}</h3>
+        </ion-label>
+      </ion-item>
+    }
+
+  </ion-list>
+
+  <!-- Immagini esistenti -->
+  @if (immagini.length > 0) {
+    <h3 class="section-title">Foto allegate</h3>
+    <div class="images-grid">
+      @for (img of immagini; track img) {
+        <div class="img-thumb">
+          <img [src]="img" alt="Foto sinistro" />
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Upload nuove immagini -->
+  <h3 class="section-title">Aggiungi foto</h3>
+
+  <ion-card class="upload-card">
+    <ion-card-content>
+
+      <label class="file-label" for="file-input">
+        <ion-icon name="image-outline"></ion-icon>
+        <span>Seleziona immagini</span>
+        <input
+          id="file-input"
+          type="file"
+          accept="image/*"
+          multiple
+          (change)="onFilesSelected($event)"
+          hidden />
+      </label>
+
+      @if (previewUrls.length > 0) {
+        <div class="preview-grid">
+          @for (url of previewUrls; track url) {
+            <div class="img-thumb"><img [src]="url" alt="preview" /></div>
+          }
+        </div>
+
+        @if (uploadError) {
+          <ion-text color="danger"><p class="msg">{{ uploadError }}</p></ion-text>
+        }
+        @if (uploadSuccess) {
+          <ion-text color="success"><p class="msg">{{ uploadSuccess }}</p></ion-text>
+        }
+
+        <ion-button
+          expand="block"
+          class="ion-margin-top"
+          [disabled]="uploading"
+          (click)="inviaImmagini()">
+          @if (uploading) {
+            <ion-spinner name="crescent" slot="start"></ion-spinner>
+            Caricamento...
+          } @else {
+            <ion-icon name="cloud-upload-outline" slot="start"></ion-icon>
+            Carica Foto
+          }
+        </ion-button>
+      }
+
+    </ion-card-content>
+  </ion-card>
+
+  <div style="height: 32px"></div>
+
+</ion-content>

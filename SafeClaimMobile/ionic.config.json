@@ -1,0 +1,7 @@
+{
+  "name": "SafeClaim Mobile",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

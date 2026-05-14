@@ -1,0 +1,29 @@
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+// Status badge colors
+ion-badge {
+  &.stato-aperto       { --background: #dcfce7; --color: #15803d; }
+  &.stato-chiuso       { --background: #f1f5f9; --color: #64748b; }
+  &.stato-analisi      { --background: #fef9c3; --color: #a16207; }
+  &.stato-assegnazione { --background: #dbeafe; --color: #1d4ed8; }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 24px;
+
+  ion-icon { font-size: 3rem; }
+  p { color: var(--ion-color-medium); font-size: 0.9rem; margin: 0; }
+}

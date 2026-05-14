@@ -1,0 +1,76 @@
+ion-content {
+  --background: #f4f4f4;
+}
+
+ion-toolbar {
+  --background: #088395;
+  --color: #fff;
+}
+
+.login-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 24px 0;
+}
+
+.logo-section {
+  text-align: center;
+  margin-bottom: 32px;
+
+  .logo-circle {
+    width: 80px;
+    height: 80px;
+    background: #088395;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+
+    ion-icon {
+      font-size: 2.5rem;
+      color: #fff;
+    }
+  }
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #09637E;
+    margin: 0 0 4px;
+  }
+
+  p {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin: 0;
+  }
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(8, 131, 149, 0.12);
+
+  ion-card-content {
+    padding: 24px;
+  }
+}
+
+.error-msg {
+  font-size: 0.8rem;
+  text-align: center;
+  margin: 4px 0 8px;
+}
+
+ion-button {
+  --background: #088395;
+  --border-radius: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
